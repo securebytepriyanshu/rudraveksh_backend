@@ -1,4 +1,3 @@
-"""RUDRAVEKSH API. Run with: uvicorn app.main:app --reload --port 8000"""
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -16,6 +15,7 @@ from app.auth.totp_routes import router as totp_router
 from app.auth.qr_routes import router as qr_router
 
 
+@asynccontextmanager
 async def lifespan(_: FastAPI):
     await connect_db()
     try:
@@ -32,13 +32,12 @@ origins = [
     "http://127.0.0.1:5173",
 ]
 if FRONTEND_ORIGIN:
-    env_origins = (
-        [FRONTEND_ORIGIN] if isinstance(FRONTEND_ORIGIN, str) else list(FRONTEND_ORIGIN)
-    )
-    for o in env_origins:
-        clean = o.rstrip("/")
-        if clean and clean not in origins:
-            origins.append(clean)
+    raw = [FRONTEND_ORIGIN] if isinstance(FRONTEND_ORIGIN, str) else list(FRONTEND_ORIGIN)
+    for item in raw:
+        for o in str(item).split(","):
+            clean = o.strip().rstrip("/")
+            if clean and clean not in origins:
+                origins.append(clean)
 
 app.add_middleware(
     CORSMiddleware,
