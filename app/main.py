@@ -1,4 +1,4 @@
-"""RUDRAVEKSH API. Run with: uvicorn main:app --reload --port 8000"""
+"""RUDRAVEKSH API. Run with: uvicorn app.main:app --reload --port 8000"""
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -14,6 +14,8 @@ from app.dynamic.worker_routes import router as worker_router
 from app.auth.google_routes import router as google_router
 from app.auth.totp_routes import router as totp_router
 from app.auth.qr_routes import router as qr_router
+
+
 async def lifespan(_: FastAPI):
     await connect_db()
     try:
@@ -24,7 +26,19 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="RUDRAVEKSH API", lifespan=lifespan)
 
-origins = [FRONTEND_ORIGIN] if isinstance(FRONTEND_ORIGIN, str) else list(FRONTEND_ORIGIN)
+origins = [
+    "https://rudraveksh.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+if FRONTEND_ORIGIN:
+    env_origins = (
+        [FRONTEND_ORIGIN] if isinstance(FRONTEND_ORIGIN, str) else list(FRONTEND_ORIGIN)
+    )
+    for o in env_origins:
+        clean = o.rstrip("/")
+        if clean and clean not in origins:
+            origins.append(clean)
 
 app.add_middleware(
     CORSMiddleware,
@@ -42,7 +56,6 @@ app.include_router(worker_router)
 app.include_router(totp_router)
 app.include_router(google_router)
 app.include_router(qr_router)
-
 
 
 @app.get("/health")
