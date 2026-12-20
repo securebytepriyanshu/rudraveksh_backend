@@ -5,7 +5,6 @@ from fastapi import BackgroundTasks, Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pymongo.asynchronous.collection import AsyncCollection
 
-from app.auth.email_service import send_otp_email
 from app.auth.jwt_handler import create_access_token, read_access_token
 from app.auth.otp import generate_otp, hash_otp
 from app.auth.register import AuthOut, UserOut
@@ -31,7 +30,7 @@ def auth_response(user: dict) -> AuthOut:
 
 
 async def issue_otp(users: AsyncCollection, user: dict, tasks: BackgroundTasks) -> None:
-    """Generate a new OTP, store its hash with expiry/rate-limit fields, and queue email."""
+    """Generate a new OTP and store its hash with expiry/rate-limit fields."""
     now = utcnow()
     last_sent = user.get("otp_sent_at")
     if last_sent:
@@ -54,7 +53,6 @@ async def issue_otp(users: AsyncCollection, user: dict, tasks: BackgroundTasks) 
             }
         },
     )
-    tasks.add_task(send_otp_email, user["email"], otp)
 
 
 async def get_current_user(
