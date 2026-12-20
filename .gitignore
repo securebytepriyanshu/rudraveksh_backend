@@ -1,0 +1,53 @@
+# ---------- Secrets (kabhi commit mat karna) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- Python / FastAPI (Backend) ----------
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+tools/
+frida/
+frida-server-16.7.19-android-x86_64/
+# Backend runtime / uploads
+uploads/
+*.apk
+*.log
+
+# ---------- Node / Vite / React (Frontend) ----------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+*.tsbuildinfo
+
+# ---------- Editor / OS ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---------- Deploy / tools ----------
+.vercel/
+.netlify/
+ngrok.ymltools/
