@@ -99,7 +99,7 @@ async def create_scan(
             "md5": upload.md5,
         }
         raw_result = await run_in_threadpool(analyze_apk, upload.path, info)
-        keep_apk(upload.path, upload.sha256)
+        store_apk(upload.path, upload.sha256)
         normalized = _normalize_analysis(raw_result if isinstance(raw_result, dict) else {})
     except ApkError as error:
         raise HTTPException(400, str(error))
