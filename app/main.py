@@ -31,7 +31,7 @@ app = FastAPI(title="RUDRAVEKSH API", lifespan=lifespan)
 origins = [
     "https://rudraveksh.vercel.app",
     "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    "http://0.0.0.0:3000",
 ]
 
 if FRONTEND_ORIGIN:

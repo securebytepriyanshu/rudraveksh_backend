@@ -1,6 +1,6 @@
 import os
 
-try:                      
+try:
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
@@ -43,12 +43,12 @@ async def google_login(body: GoogleIn):
 
     email, col = info["email"].lower(), users()
     doc = await col.find_one({"email": email})
-    if doc and doc.get("auth_provider") == "password":
-        # That email was registered with the authenticator flow, which never proves email ownership.
-        # Google just proved it, so the real owner wins: drop the unverified password/authenticator login.
-        await col.update_one({"_id": doc["_id"]}, {"$set": {
-            "auth_provider": "google", "email_verified": True, "is_verified": True, "password_hash": None,
-            "totp_secret_enc": None, "totp_confirmed": True, "recovery_codes": []}})
+    if doc and (doc.get("auth_provider") == "password" or not doc.get("is_verified")):
+        # email kabhi prove nahi hui thi: Google wala asli owner hai
+        await col.update_one({"_id": doc["_id"]}, {
+            "$set": {"auth_provider": "google", "email_verified": True, "is_verified": True,
+                     "password_hash": None, "totp_confirmed": True, "recovery_codes": []},
+            "$unset": {"totp_secret_enc": ""}})
     elif not doc:
         doc = {"username": await unique_username(info.get("name") or email.split("@")[0]), "email": email,
                "password_hash": None, "auth_provider": "google", "email_verified": True, "is_verified": True,
