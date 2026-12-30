@@ -1,12 +1,30 @@
 """Reads the signing certificate: who signed the app, how strongly, and whether it is a debug key."""
+import warnings
 from datetime import datetime, timezone
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from cryptography.hazmat.primitives.serialization import pkcs7
+from cryptography.utils import CryptographyDeprecationWarning
 
 from app.analysis.apk_extractor import ApkContents
 from app.analysis.risk_engine import finding
+
+# Silence harmless warnings from older/non-standard APK signing certificates
+warnings.filterwarnings(
+    "ignore",
+    message=".*PKCS#7 certificates could not be parsed as DER.*",
+    category=UserWarning,
+)
+warnings.filterwarnings(
+    "ignore",
+    message=".*Attribute's length must be >= 2 and <= 2.*",
+    category=UserWarning,
+)
+warnings.filterwarnings(
+    "ignore",
+    category=CryptographyDeprecationWarning,
+)
 
 
 def _describe(cert) -> dict:
