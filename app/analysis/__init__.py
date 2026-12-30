@@ -1,18 +1,3 @@
-"""APK analysis pipeline.
-
-    upload.py              receives and hashes the file
-    apk_extractor.py       opens the APK once (manifest, DEX strings, certificates)
-    package_analyzer.py    who the app claims to be, hidden payloads
-    manifest_analyzer.py   flags and components
-    permission_analyzer.py permissions and dangerous combinations
-    certificate_analyzer.py signing certificate
-    code_analyzer.py       risky behaviour inside the DEX code
-    strings_analyzer.py    leaked secrets, tell-tale keywords
-    url_analyzer.py        hard-coded addresses
-    yara_scanner.py        YARA rule matching
-    risk_engine.py         combines all findings into one score
-    routes.py              the HTTP endpoints
-"""
 from app.analysis.apk_extractor import ApkError, extract_apk
 from app.analysis.certificate_analyzer import analyze_certificate
 from app.analysis.code_analyzer import analyze_code

@@ -6,7 +6,7 @@
 
 ## Features
 
-- **APK Upload & Scanning**: Upload `.apk` files (up to 100 MB) and track multi-stage inspection progress with risk scoring and scan history.
+- **APK Upload & Scanning**: Upload `.apk` files (up to 300 MB) and track multi-stage inspection progress with risk scoring and scan history.
 - **Static & Dynamic Analysis**: Inspect `AndroidManifest.xml`, `classes.dex`, permissions, URLs, and runtime behavior inside an isolated Android sandbox (`rudraveksh_sandbox`) using ADB and Frida.
 - **Analyst Authentication**: Standard login/register, Google OAuth, and QR-code-based session verification (`/auth` and `/qr`).
 - **AI Security Assistant**: Built-in chat endpoint (`/api/chat`) powered by Gemini for explaining risky Android permissions, malware families, and APK findings.

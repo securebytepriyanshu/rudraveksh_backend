@@ -20,7 +20,7 @@ OTP_MAX_ATTEMPTS = 5  # wrong guesses allowed per code
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
 RESEND_FROM = os.getenv("RESEND_FROM", "RUDRAVEKSH <noreply@sbpriyanshu.com>")
 
-MAX_APK_MB = int(os.getenv("MAX_APK_MB", "100"))
+MAX_APK_MB = int(os.getenv("MAX_APK_MB", "300"))
 MAX_APK_BYTES = int(os.getenv("MAX_APK_BYTES", str(MAX_APK_MB * 1024 * 1024)))
 
 

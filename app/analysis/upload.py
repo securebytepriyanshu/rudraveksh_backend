@@ -35,7 +35,7 @@ async def save_upload(file: UploadFile) -> SavedUpload:
                     raise HTTPException(400, "This file is not a valid APK.")
                 size += len(chunk)
                 if size > MAX_APK_BYTES:
-                    raise HTTPException(413, "File is larger than 100 MB.")
+                    raise HTTPException(413, "File is larger than 300 MB.")
                 for digest in (sha256, sha1, md5):
                     digest.update(chunk)
                 tmp.write(chunk)
